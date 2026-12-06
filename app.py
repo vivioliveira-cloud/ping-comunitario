@@ -1,4 +1,5 @@
-﻿import platform
+﻿import os
+import platform
 import re
 import sqlite3
 import subprocess
@@ -8,7 +9,7 @@ from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, flash
 
 app = Flask(__name__)
-app.secret_key = "chave-extensionista-uninter-2026"
+app.secret_key = os.environ.get("SECRET_KEY", "chave-extensionista-uninter-2026")
 DB_NAME = "ping_comunitario.db"
 
 ALVOS_PADRAO = {
@@ -35,6 +36,9 @@ def init_db():
             """
         )
         conn.commit()
+
+
+init_db()
 
 
 def obter_ip_publico():
@@ -102,7 +106,7 @@ def executar_ping(alvo_icmp: str, url_fallback: str, contagem: int = 4):
             cmd,
             capture_output=True,
             text=True,
-            timeout=15,
+            timeout=10,
             encoding="utf-8",
             errors="replace",
         )
@@ -203,5 +207,5 @@ def historico():
 
 
 if __name__ == "__main__":
-    init_db()
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    porta = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=porta, debug=True)
