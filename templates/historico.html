@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Histórico de Acessos - Testador de Ping</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      color: #0f4c81;
+      font-size: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #eff6ff;
+      color: #0f4c81;
+    }
+    .voltar {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #0f4c81;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="voltar" href="{{ url_for('index') }}">← Voltar para o Testador</a>
+    <h1>Fluxo de Dados / Histórico de Acessos</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Usuário</th>
+          <th>Data</th>
+          <th>Horário</th>
+          <th>Alvo</th>
+          <th>Latência</th>
+          <th>Perda</th>
+          <th>Diagnóstico</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in registros %}
+          <tr>
+            <td>{{ r["nome_usuario"] }}</td>
+            <td>{{ r["data_acesso"] }}</td>
+            <td>{{ r["hora_acesso"] }}</td>
+            <td>{{ r["alvo"] }}</td>
+            <td>{{ r["latencia_ms"] }}</td>
+            <td>{{ r["perda_pacotes"] }}</td>
+            <td>{{ r["diagnostico"] }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7">Nenhum acesso registrado ainda.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

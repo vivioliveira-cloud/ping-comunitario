@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testador de Ping Comunitário</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      color: #0f4c81;
+    }
+    .subtitulo {
+      color: #475569;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .info-rede {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      background: #0f4c81;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0b3961;
+    }
+    .alerta-erro {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .resultado {
+      margin-top: 24px;
+      padding: 18px;
+      background: #eff6ff;
+      border-left: 5px solid #0f4c81;
+      border-radius: 8px;
+    }
+    .resultado p {
+      margin: 6px 0;
+      line-height: 1.45;
+    }
+    .nav-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: #0f4c81;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Testador de Ping Comunitário</h1>
+    <p class="subtitulo">
+      Digite seu nome e clique em testar: o sistema mede automaticamente a resposta da sua conexão e explica o resultado sem termos difíceis.
+    </p>
+
+    <div class="info-rede">
+      <strong>IP detectado da conexão:</strong> {{ ip_publico }}
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for categoria, mensagem in messages %}
+          <div class="alerta-erro">{{ mensagem }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <label for="nome_usuario">Seu nome</label>
+      <input
+        type="text"
+        id="nome_usuario"
+        name="nome_usuario"
+        placeholder="Ex.: Maria Silva"
+        required
+      />
+
+      <label for="perfil_teste">O que você quer verificar?</label>
+      <select id="perfil_teste" name="perfil_teste">
+        <option value="rapido">Resposta rápida da internet</option>
+        <option value="navegacao">Abertura de sites e navegação</option>
+        <option value="estabilidade">Estabilidade geral da conexão</option>
+      </select>
+
+      <button type="submit">Testar Minha Internet Agora</button>
+    </form>
+
+    {% if resultado %}
+      <div class="resultado">
+        <h2>Resultado da Sua Conexão</h2>
+        <p><strong>Usuário:</strong> {{ resultado.nome_usuario }}</p>
+        <p><strong>Data e Hora:</strong> {{ resultado.data_acesso }} às {{ resultado.hora_acesso }}</p>
+        <p><strong>IP detectado:</strong> {{ resultado.ip_publico }}</p>
+        <p><strong>Tempo de resposta (ping):</strong> {{ resultado.latencia_ms }}</p>
+        <p><strong>Perda de pacotes:</strong> {{ resultado.perda_pacotes }}</p>
+        <p><strong>O que isso significa:</strong> {{ resultado.diagnostico }}</p>
+      </div>
+    {% endif %}
+
+    <a class="nav-link" href="{{ url_for('historico') }}">Ver Histórico de Acessos (Fluxo de Dados) →</a>
+  </div>
+</body>
+</html>
